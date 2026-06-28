@@ -6,7 +6,7 @@
 
 This contains everything you need to run your app locally.
 
-View your app in AI Studio: https://ai.studio/apps/7250c51b-a12f-427d-8ba0-2b3eee983d7b
+View your app in AI Studio: https://rescuenow-264132453574.asia-southeast1.run.app/
 ## Problem Statement
 People face sudden, time-critical crises every day — a medical emergency,
 a missed deadline, a vehicle breakdown, a fraud call — with no fast,
