@@ -1,0 +1,6 @@
+{
+  "name": "RescueNow",
+  "description": "An emergency response AI assistant that dynamically identifies crisis types, assesses severity, provides immediate action checklists, and maps nearby Indian emergency services.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

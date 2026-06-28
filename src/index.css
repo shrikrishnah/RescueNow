@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom styles for Leaflet map integration */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+/* Base custom styles if needed */
+body {
+  font-family: var(--font-sans);
+  background-color: #030407;
+  overflow-x: hidden;
+}
+
+/* Heartbeat pulse animation for CRITICAL items */
+@keyframes critical-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 15px 4px rgba(239, 68, 68, 0.5);
+  }
+}
+
+.animate-critical-pulse {
+  animation: critical-pulse 2s infinite;
+}
+
+/* Ultra-premium custom keyframes & glass reflections */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes float-ambient {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+}
+
+/* Glassmorphism Refraction and Reflections */
+.premium-glass {
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.premium-glass-strong {
+  background: rgba(10, 11, 16, 0.65);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 3px rgba(255, 255, 255, 0.25);
+}
+
+.premium-glass-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.12) 0%, 
+    rgba(255, 255, 255, 0) 50%, 
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.premium-glow-text {
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.animate-[dash_6s_linear_infinite] {
+  animation: dash 20s linear infinite;
+}
+
+.animate-float-ambient {
+  animation: float-ambient 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-ambient 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 8s ease-in-out infinite;
+}
+
+/* Twinkling star glow */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Star field drifting parallax panning */
+@keyframes space-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+/* Cinematic shooting stars - falling down-left */
+@keyframes shooting-star {
+  0% { transform: translateX(100px) translateY(-100px) rotate(-35deg) scale(0); opacity: 0; }
+  4% { opacity: 1; scale: 1; }
+  10% { transform: translateX(-400px) translateY(450px) rotate(-35deg) scale(0.4); opacity: 0; }
+  100% { transform: translateX(-400px) translateY(450px) rotate(-35deg) scale(0); opacity: 0; }
+}
+
+/* Cinematic space dust or gas morphing nebula */
+@keyframes nebula-morph {
+  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: rotate(0deg) scale(1); }
+  33% { border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%; transform: rotate(120deg) scale(1.15); }
+  66% { border-radius: 50% 60% 30% 70% / 60% 30% 70% 40%; transform: rotate(240deg) scale(0.9); }
+}
+
+/* Glass panel light sweeps */
+@keyframes glint {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* Volumetric smoke cloud drift simulation */
+@keyframes smoke-drift-organic {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.18; }
+  33% { transform: translate(50px, -40px) scale(1.15) rotate(120deg); opacity: 0.32; }
+  66% { transform: translate(-30px, 30px) scale(0.9) rotate(240deg); opacity: 0.25; }
+  100% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 0.18; }
+}
+
+@keyframes smoke-drift-alt {
+  0% { transform: translate(0, 0) scale(1.1) rotate(0deg); opacity: 0.12; }
+  50% { transform: translate(-60px, 40px) scale(0.9) rotate(-180deg); opacity: 0.28; }
+  100% { transform: translate(0, 0) scale(1.1) rotate(-360deg); opacity: 0.12; }
+}
+
+/* Atmospheric ash and dust particles drifting upwards */
+@keyframes ash-drift {
+  0% { transform: translateY(105vh) translateX(0px) scale(0.5) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.75; }
+  100% { transform: translateY(-5vh) translateX(-150px) scale(1.2) rotate(420deg); opacity: 0; }
+}
+
+/* Tactical military responder silhouettes breathing/moving */
+@keyframes silhouette-breathe {
+  0%, 100% { transform: scaleY(1) translateY(0); filter: blur(3px) brightness(0.7); }
+  50% { transform: scaleY(1.02) translateY(-2px); filter: blur(1.5px) brightness(0.95); }
+}
+
+@keyframes silhouette-drift {
+  0% { transform: translateX(-30px) translateY(0) scale(0.95); opacity: 0.1; }
+  50% { transform: translateX(20px) translateY(-5px) scale(1); opacity: 0.45; }
+  100% { transform: translateX(-30px) translateY(0) scale(0.95); opacity: 0.1; }
+}
+
+/* Sweep rotation for the tactical rescue search flashlights */
+@keyframes flashlight-sweep {
+  0% { transform: rotate(-38deg); }
+  50% { transform: rotate(18deg); }
+  100% { transform: rotate(-38deg); }
+}
+
+@keyframes flashlight-sweep-alt {
+  0% { transform: rotate(15deg); }
+  50% { transform: rotate(-28deg); }
+  100% { transform: rotate(15deg); }
+}
+
+/* Interstellar / Sci-fi movie trailer style cinematic text reveal */
+@keyframes title-emerge {
+  0% { filter: blur(35px); letter-spacing: -0.12em; opacity: 0; transform: scale(0.85) translateY(15px); }
+  45% { filter: blur(12px); opacity: 0.55; }
+  100% { filter: blur(0px); letter-spacing: 0.32em; opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes subtitle-emerge {
+  0% { opacity: 0; transform: translateY(25px); filter: blur(8px); }
+  100% { opacity: 0.85; transform: translateY(0); filter: blur(0px); }
+}
+
+/* Emergency red beacon pulse warnings */
+@keyframes alert-pulse-glow {
+  0%, 100% { opacity: 0.12; box-shadow: inset 0 0 40px rgba(239, 68, 68, 0.15); }
+  50% { opacity: 0.38; box-shadow: inset 0 0 70px rgba(239, 68, 68, 0.4); }
+}
+
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.animate-space-drift-slow {
+  animation: space-drift 150s linear infinite;
+}
+
+.animate-space-drift-mid {
+  animation: space-drift 90s linear infinite;
+}
+
+.animate-shooting-star-1 {
+  animation: shooting-star 14s linear infinite;
+  animation-delay: 2s;
+}
+
+.animate-shooting-star-2 {
+  animation: shooting-star 22s linear infinite;
+  animation-delay: 8s;
+}
+
+.animate-shooting-star-3 {
+  animation: shooting-star 18s linear infinite;
+  animation-delay: 13s;
+}
+
+.animate-nebula-morph-1 {
+  animation: nebula-morph 42s ease-in-out infinite;
+}
+
+.animate-nebula-morph-2 {
+  animation: nebula-morph 54s ease-in-out infinite;
+}
+
+/* Volumetric smoke & particle classes */
+.animate-smoke-1 {
+  animation: smoke-drift-organic 26s ease-in-out infinite;
+}
+
+.animate-smoke-2 {
+  animation: smoke-drift-alt 38s ease-in-out infinite;
+}
+
+.animate-smoke-3 {
+  animation: smoke-drift-organic 32s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.animate-smoke-4 {
+  animation: smoke-drift-alt 46s ease-in-out infinite;
+  animation-delay: -12s;
+}
+
+.animate-ash-particle {
+  animation: ash-drift 14s linear infinite;
+}
+
+/* Tactical classes */
+.animate-silhouette-1 {
+  animation: silhouette-breathe 7s ease-in-out infinite;
+}
+
+.animate-silhouette-2 {
+  animation: silhouette-drift 18s ease-in-out infinite;
+}
+
+.animate-silhouette-3 {
+  animation: silhouette-breathe 9s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.animate-flashlight {
+  animation: flashlight-sweep 12s ease-in-out infinite;
+  transform-origin: 5px 5px;
+}
+
+.animate-flashlight-alt {
+  animation: flashlight-sweep-alt 16s ease-in-out infinite;
+  transform-origin: 5px 5px;
+}
+
+.animate-title-cinematic {
+  animation: title-emerge 3.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-subtitle-cinematic {
+  animation: subtitle-emerge 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 1.2s;
+}
+
+.animate-emergency-alert {
+  animation: alert-pulse-glow 5s ease-in-out infinite;
+}
+
+.glass-glint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.05) 70%,
+    transparent
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  transition: 0.75s;
+}
+
+.glass-glint:hover::after {
+  animation: glint 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
